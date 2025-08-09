@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharan Arvind - AI/ML Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0a192f;
+            --bg-light: #f8f9fa;
+            --text-dark-primary: #ccd6f6;
+            --text-dark-secondary: #8892b0;
+            --text-light-primary: #1d3557;
+            --text-light-secondary: #495057;
+            --accent: #64ffda;
+            --accent-light: #457b9d;
+            --card-dark: #112240;
+            --card-light: #ffffff;
+        }
+
+        html.dark {
+            --bg-main: var(--bg-dark);
+            --text-primary: var(--text-dark-primary);
+            --text-secondary: var(--text-dark-secondary);
+            --accent-main: var(--accent);
+            --card-bg: var(--card-dark);
+            --card-shadow: rgba(2, 12, 27, 0.7);
+        }
+
+        html:not(.dark) {
+            --bg-main: var(--bg-light);
+            --text-primary: var(--text-light-primary);
+            --text-secondary: var(--text-light-secondary);
+            --accent-main: var(--accent-light);
+            --card-bg: var(--card-light);
+            --card-shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-main);
+            margin-top: 1rem;
+        }
+
+        .project-card, .content-card {
+            background-color: var(--card-bg);
+            box-shadow: 0 10px 30px -15px var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+        .project-card:hover, .content-card:hover {
+            transform: translateY(-7px);
+        }
+        
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-animate.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-opacity-80 backdrop-blur-md shadow-md sticky top-0 z-30" style="background-color: rgba(10, 25, 47, 0.85)">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold" style="color: var(--accent)">SA.</a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-sm font-medium hover:text-opacity-100 transition" style="color: var(--text-dark-primary); opacity: 0.8;">About</a>
+                <a href="#projects" class="text-sm font-medium hover:text-opacity-100 transition" style="color: var(--text-dark-primary); opacity: 0.8;">Projects</a>
+                <a href="#content" class="text-sm font-medium hover:text-opacity-100 transition" style="color: var(--text-dark-primary); opacity: 0.8;">Content</a>
+                <a href="#contact" class="text-sm font-medium hover:text-opacity-100 transition" style="color: var(--text-dark-primary); opacity: 0.8;">Contact</a>
+                <button id="theme-toggle" class="text-xl" style="color: var(--accent)">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-2xl" style="color: var(--accent)">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#about" class="block py-2 px-6 text-sm" style="color: var(--text-dark-primary)">About</a>
+            <a href="#projects" class="block py-2 px-6 text-sm" style="color: var(--text-dark-primary)">Projects</a>
+            <a href="#content" class="block py-2 px-6 text-sm" style="color: var(--text-dark-primary)">Content</a>
+            <a href="#contact" class="block py-2 px-6 text-sm" style="color: var(--text-dark-primary)">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center">
+            <canvas id="hero-canvas"></canvas>
+            <div class="container mx-auto px-6 relative z-10">
+                <p class="text-lg mb-4" style="color: var(--accent)">Hi, my name is</p>
+                <h1 class="text-4xl md:text-7xl font-extrabold" style="color: var(--text-dark-primary)">Sharan Arvind.B</h1>
+                <h2 class="text-4xl md:text-7xl font-extrabold" style="color: var(--text-dark-secondary)">I build things with AI.</h2>
+                <p class="max-w-xl mt-6 text-lg" style="color: var(--text-dark-secondary)">
+                    I'm an AI/ML Engineer and the Google Developer Student Club Lead, specializing in creating intelligent solutions for real-world challenges. From deep learning to computer vision, I'm passionate about the intersection of technology and business.
+                </p>
+                <div class="mt-8 flex space-x-4">
+                    <a href="https://www.linkedin.com/in/sharanarvind/" target="_blank" class="text-2xl hover:text-opacity-100 transition" style="color: var(--text-dark-secondary); opacity: 0.8"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/SharanArvind" target="_blank" class="text-2xl hover:text-opacity-100 transition" style="color: var(--text-dark-secondary); opacity: 0.8"><i class="fab fa-github"></i></a>
+                    <a href="mailto:sharanarvind87@gmail.com" class="text-2xl hover:text-opacity-100 transition" style="color: var(--text-dark-secondary); opacity: 0.8"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold section-title scroll-animate">About Me</h2>
+                <div class="mt-12 grid md:grid-cols-5 gap-12 items-start">
+                    <div class="md:col-span-3 space-y-4 text-lg scroll-animate" style="color: var(--text-secondary)">
+                        <p>Hello! I'm Sharan, an AI/ML Engineer based in Puducherry, India, with a passion for developing innovative solutions that tackle real-world problems. My journey into technology is driven by a desire to build things that are not only functional but also impactful.</p>
+                        <p>Currently pursuing my B.Tech in Artificial Intelligence & Data Science at Sri Manakula Vinayagar Engineering College, I've had the privilege of interning at Cognizant and leading my college's Google Developer Student Club. These experiences have honed my skills in deep learning, NLP, and computer vision.</p>
+                        <p>Here are a few of the technologies I've been working with recently:</p>
+                        <ul class="grid grid-cols-2 gap-2 text-sm">
+                            <li class="flex items-center"><i class="fas fa-caret-right mr-2" style="color: var(--accent-main)"></i>Python</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right mr-2" style="color: var(--accent-main)"></i>TensorFlow</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right mr-2" style="color: var(--accent-main)"></i>Java</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right mr-2" style="color: var(--accent-main)"></i>OpenCV</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right mr-2" style="color: var(--accent-main)"></i>MongoDB</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right mr-2" style="color: var(--accent-main)"></i>Google Gemini</li>
+                        </ul>
+                    </div>
+                    <div class="md:col-span-2 scroll-animate" style="transition-delay: 200ms;">
+                        <div class="relative group">
+                            <div class="absolute -inset-0.5 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200" style="background: linear-gradient(45deg, var(--accent-main), #4a90e2)"></div>
+                            <img src="LINKEDIN_DP.jpeg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold section-title scroll-animate">My Projects</h2>
+                <div class="mt-12 grid gap-8">
+                    <!-- Project 1 -->
+                    <div class="project-card rounded-lg p-8 grid md:grid-cols-2 gap-8 items-center scroll-animate">
+                        <div>
+                            <p class="text-sm font-medium" style="color: var(--accent-main)">Featured Project</p>
+                            <h3 class="text-2xl font-bold mt-2" style="color: var(--text-primary)">Health Loss Prevention System</h3>
+                            <p class="mt-4" style="color: var(--text-secondary)">Developed an AI system for predicting health risks and generating personalized reports, improving diagnostic accuracy. Integrated MySQL and advanced ML models with Generative AI for wellness insights.</p>
+                            <div class="mt-4 flex flex-wrap gap-2 text-sm">
+                                <span class="font-mono" style="color: var(--text-secondary)">Python</span>
+                                <span class="font-mono" style="color: var(--text-secondary)">TensorFlow</span>
+                                <span class="font-mono" style="color: var(--text-secondary)">Scikit-learn</span>
+                                <span class="font-mono" style="color: var(--text-secondary)">MySQL</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 h-64 rounded-md flex items-center justify-center">
+                            <i class="fas fa-heart-pulse text-6xl" style="color: var(--accent)"></i>
+                        </div>
+                    </div>
+                     <!-- Project 2 -->
+                    <div class="project-card rounded-lg p-8 grid md:grid-cols-2 gap-8 items-center scroll-animate">
+                         <div class="bg-slate-800 h-64 rounded-md flex items-center justify-center order-last md:order-first">
+                            <i class="fas fa-robot text-6xl" style="color: var(--accent)"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium" style="color: var(--accent-main)">Featured Project</p>
+                            <h3 class="text-2xl font-bold mt-2" style="color: var(--text-primary)">TRUTH TRACKER - Deep Fake Detection</h3>
+                            <p class="mt-4" style="color: var(--text-secondary)">Led a team to develop algorithms for detecting fake news and deep fakes on social media, identifying 80% of misleading content using core AI algorithms and Generative AI.</p>
+                            <div class="mt-4 flex flex-wrap gap-2 text-sm">
+                                <span class="font-mono" style="color: var(--text-secondary)">Deep Learning</span>
+                                <span class="font-mono" style="color: var(--text-secondary)">Python</span>
+                                <span class="font-mono" style="color: var(--text-secondary)">Gemini AI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Content Hub Section -->
+        <section id="content" class="py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center section-title mx-auto scroll-animate">Content & Community</h2>
+                <div class="mt-16 grid md:grid-cols-3 gap-8">
+                    <!-- YouTube -->
+                    <div class="content-card rounded-lg p-6 scroll-animate">
+                        <h3 class="text-xl font-bold flex items-center"><i class="fab fa-youtube mr-3" style="color: #ff0000"></i>Latest from YouTube</h3>
+                        <div class="mt-4 aspect-w-16 aspect-h-9">
+                            <iframe class="rounded-md" src="https://www.youtube.com/@SharanArvind" width="100%" height="100%" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <!-- LinkedIn -->
+                    <div class="content-card rounded-lg p-6 scroll-animate" style="transition-delay: 150ms;">
+                        <h3 class="text-xl font-bold flex items-center"><i class="fab fa-linkedin mr-3" style="color: #0a66c2"></i>Featured on LinkedIn</h3>
+                        <p class="mt-4 text-sm" style="color: var(--text-secondary)">Sharing insights on AI, machine learning, and my journey as a student leader. Follow for professional updates and tech discussions.</p>
+                        <a href="https://www.linkedin.com/in/sharanarvind/" target="_blank" class="inline-block mt-4 text-sm font-medium" style="color: var(--accent-main)">Follow on LinkedIn <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                    <!-- Instagram -->
+                    <div class="content-card rounded-lg p-6 scroll-animate" style="transition-delay: 300ms;">
+                         <h3 class="text-xl font-bold flex items-center"><i class="fab fa-instagram mr-3" style="color: #e1306c"></i>Tech with Sharan</h3>
+                        <p class="mt-4 text-sm" style="color: var(--text-secondary)">Visuals and quick updates on my tech projects, events, and day-to-day life in the world of AI.</p>
+                        <a href="https://www.instagram.com/techwith_sharan/" target="_blank" class="inline-block mt-4 text-sm font-medium" style="color: var(--accent-main)">Follow on Instagram <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chess & Resume Section -->
+        <section id="chess-resume" class="py-24 text-center">
+             <div class="container mx-auto px-6 scroll-animate">
+                <h2 class="text-3xl font-bold">Beyond the Code</h2>
+                <p class="mt-4 max-w-2xl mx-auto" style="color: var(--text-secondary)">When I'm not developing AI models, I'm a passionate chess coach, helping players sharpen their strategic thinking. You can also view my detailed professional experience by downloading my resume.</p>
+                <div class="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="/Users/sharan/Documents/sharan_chess_website/SHARAN_RESUME_.pdf" target="_blank" class="w-full sm:w-auto px-8 py-3 rounded-md font-medium border-2 transition" style="color: var(--accent-main); border-color: var(--accent-main);">View My Resume</a>
+                    <a href="/Users/sharan/Documents/sharan_chess_website/home.html" target="_blank" class="w-full sm:w-auto px-8 py-3 rounded-md font-medium border-2 transition" style="color: var(--accent-main); border-color: var(--accent-main);">Visit Chess Coaching Site</a>
+                </div>
+             </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 text-center">
+            <div class="container mx-auto px-6 scroll-animate">
+                <h2 class="text-3xl font-bold">Get In Touch</h2>
+                <p class="mt-4 max-w-xl mx-auto" style="color: var(--text-secondary)">I'm always open to discussing new projects, creative ideas, or opportunities to be part of an ambitious vision. Feel free to reach out!</p>
+                <a href="mailto:sharanarvind87@gmail.com" class="inline-block mt-8 px-8 py-4 rounded-md font-medium border-2 text-lg transition" style="color: var(--accent-main); border-color: var(--accent-main);">Say Hello</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.linkedin.com/in/sharanarvind/" target="_blank" class="text-xl hover:text-opacity-100 transition" style="color: var(--text-secondary); opacity: 0.8"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/SharanArvind" target="_blank" class="text-xl hover:text-opacity-100 transition" style="color: var(--text-secondary); opacity: 0.8"><i class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/techwith_sharan/" target="_blank" class="text-xl hover:text-opacity-100 transition" style="color: var(--text-secondary); opacity: 0.8"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="text-sm" style="color: var(--text-secondary)">&copy; <span id="year"></span> Sharan Arvind.B. Built with passion.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Theme Toggle ---
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlEl = document.documentElement;
+
+            // Apply saved theme or default to dark
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                htmlEl.classList.add('dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                if (htmlEl.classList.contains('dark')) {
+                    localStorage.setItem('theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                } else {
+                    localStorage.setItem('theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                }
+            });
+
+            // --- Mobile Menu ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Footer Year ---
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // --- Scroll Animations ---
+            const animatedElements = document.querySelectorAll('.scroll-animate');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    }
+                });
+            }, { threshold: 0.1 });
+            animatedElements.forEach(el => observer.observe(el));
+
+            // --- Three.js Hero Background ---
+            let scene, camera, renderer, particles;
+            const heroSection = document.getElementById('home');
+            const canvas = document.getElementById('hero-canvas');
+
+            function initThree() {
+                scene = new THREE.Scene();
+                camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                
+                camera.position.z = 5;
+
+                const particleCount = 5000;
+                const positions = new Float32Array(particleCount * 3);
+                for (let i = 0; i < particleCount * 3; i++) {
+                    positions[i] = (Math.random() - 0.5) * 10;
+                }
+
+                const particlesGeometry = new THREE.BufferGeometry();
+                particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                
+                const particlesMaterial = new THREE.PointsMaterial({
+                    color: 0x8892b0,
+                    size: 0.015,
+                    transparent: true,
+                    blending: THREE.AdditiveBlending
+                });
+
+                particles = new THREE.Points(particlesGeometry, particlesMaterial);
+                scene.add(particles);
+
+                animate();
+            }
+
+            let mouseX = 0;
+            let mouseY = 0;
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                particles.rotation.x += 0.0001;
+                particles.rotation.y += 0.0002;
+
+                // Mouse interaction
+                camera.position.x += (mouseX * 0.1 - camera.position.x) * 0.02;
+                camera.position.y += (mouseY * 0.1 - camera.position.y) * 0.02;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+
+            function onWindowResize() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+
+            window.addEventListener('resize', onWindowResize, false);
+
+            initThree();
+        });
+    </script>
+</body>
+</html>

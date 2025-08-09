@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharan Arvind - Professional Chess Coach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        
+        /* --- Enhanced Hero Background --- */
+        .hero-bg {
+            background-color: #1e293b; /* slate-800 */
+            background-image: 
+                linear-gradient(45deg, rgba(2,6,23, 0.9), rgba(71,85,105, 0.8)),
+                url("https://images.unsplash.com/photo-1580541832626-2a7131ee809f?q=80&w=2070&auto=format&fit=crop");
+            background-size: cover, cover;
+            background-position: center, center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(315deg, rgba(79, 70, 229, 0.3), rgba(129, 140, 248, 0.1), transparent);
+            animation: subtle-gradient-move 20s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes subtle-gradient-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Section Title --- */
+        .section-title {
+            border-bottom: 3px solid #6366f1; /* indigo-500 */
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        /* --- Glassmorphism Effect --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- Testimonial Card Styling --- */
+        .testimonial-card {
+            background-color: white;
+            border-left: 5px solid #6366f1; /* indigo-500 */
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover {
+             transform: translateY(-5px) scale(1.02);
+             box-shadow: 0 10px 20px rgba(30, 41, 59, 0.1);
+        }
+
+        /* --- Modal Styling --- */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        /* --- Scroll Animation --- */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-animate.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Loading Spinner --- */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #6366f1;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* --- AI Generated Content Styling --- */
+        .ai-content h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .ai-content ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .ai-content p {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-sm shadow-md sticky top-0 z-40 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-slate-900 hover:text-indigo-600 transition-colors">Sharan Arvind</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="text-slate-600 hover:text-indigo-600 font-medium transition duration-300">About</a>
+                <a href="#career" class="text-slate-600 hover:text-indigo-600 font-medium transition duration-300">Career</a>
+                <a href="#classes" class="text-slate-600 hover:text-indigo-600 font-medium transition duration-300">Classes</a>
+                <a href="#ai-coach" class="text-slate-600 hover:text-indigo-600 font-medium transition duration-300">✨ AI Coach</a>
+                <a href="#testimonials" class="text-slate-600 hover:text-indigo-600 font-medium transition duration-300">Testimonials</a>
+                <a href="#contact" class="text-slate-600 hover:text-indigo-600 font-medium transition duration-300">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-slate-900">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white">
+            <a href="#about" class="block py-2 px-6 text-slate-600 hover:bg-slate-100">About</a>
+            <a href="#career" class="block py-2 px-6 text-slate-600 hover:bg-slate-100">Career</a>
+            <a href="#classes" class="block py-2 px-6 text-slate-600 hover:bg-slate-100">Classes</a>
+            <a href="#ai-coach" class="block py-2 px-6 text-slate-600 hover:bg-slate-100">✨ AI Coach</a>
+            <a href="#testimonials" class="block py-2 px-6 text-slate-600 hover:bg-slate-100">Testimonials</a>
+            <a href="#contact" class="block py-2 px-6 text-slate-600 hover:bg-slate-100">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-bg text-white py-24 md:py-40">
+            <div class="container mx-auto px-6 text-center relative z-10">
+                <div class="scroll-animate">
+                    <img src="LINKEDIN_DP.jpeg" alt="Sharan Arvind" class="w-40 h-40 rounded-full mx-auto mb-6 border-4 border-white/80 shadow-2xl">
+                    <h1 class="text-4xl md:text-6xl font-extrabold mb-4 text-white shadow-lg">Elevate Your Chess Game</h1>
+                    <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-8">Guiding players from their first moves to tournament victory through strategic, analytical, and personalized coaching.</p>
+                    <a href="https://ratings.fide.com/profile/46642005" target="_blank" class="inline-block bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-8 rounded-lg transition duration-300 shadow-lg transform hover:scale-105">
+                        FIDE ID: 46642005 <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me & Video Section -->
+        <section id="about" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-16 section-title scroll-animate">About Me</h2>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2 scroll-animate" style="transition-delay: 100ms;">
+                        <h3 class="text-3xl font-bold mb-4 text-slate-900">AI/ML Engineer & Chess Enthusiast</h3>
+                        <p class="text-slate-600 mb-4 leading-relaxed">
+                            I am an AI/ML Engineer with a deep-rooted passion for chess. My professional experience in technology, focusing on deep learning and strategic problem-solving, has sharpened my analytical skills. This unique background allows me to approach chess coaching with a structured, data-driven mindset, helping students understand the game's logic at a profound level.
+                        </p>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            With over 18 years of competitive chess experience and 4+ years in coaching, I am driven to apply my skills to help others excel. I am committed to fostering growth, both in the world of technology and on the chessboard.
+                        </p>
+                        <div class="flex space-x-6">
+                            <a href="mailto:sharanarvind87@gmail.com" class="text-slate-500 hover:text-indigo-600 text-3xl transition duration-300 transform hover:scale-110"><i class="fas fa-envelope"></i></a>
+                            <a href="https://www.linkedin.com/in/sharanarvind/" target="_blank" class="text-slate-500 hover:text-indigo-600 text-3xl transition duration-300 transform hover:scale-110"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 scroll-animate" style="transition-delay: 200ms;">
+                        <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-2xl transform hover:scale-105 transition-transform duration-500">
+                             <video controls class="w-full h-full object-cover">
+                                <source src="Video_Doesn_t_Match_Image.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chess Career Section -->
+        <section id="career" class="py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-16 section-title scroll-animate">Chess Career</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="scroll-animate" style="transition-delay: 100ms;">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center text-slate-900"><i class="fas fa-trophy mr-4 text-indigo-500 text-3xl"></i>Achievements</h3>
+                        <ul class="list-none space-y-4 text-slate-600">
+                            <li class="flex items-start"><i class="fas fa-star text-amber-400 mt-1 mr-3"></i><span>Active tournament player with an official FIDE Rating (ID: 46642005).</span></li>
+                            <li class="flex items-start"><i class="fas fa-star text-amber-400 mt-1 mr-3"></i><span>Multiple 1st Place finishes in Puducherry State School Games (2014–2019).</span></li>
+                            <li class="flex items-start"><i class="fas fa-star text-amber-400 mt-1 mr-3"></i><span>Represented Puducherry in multiple National-level tournaments.</span></li>
+                            <li class="flex items-start"><i class="fas fa-star text-amber-400 mt-1 mr-3"></i><span>Participant in 62nd & 63rd National School Games.</span></li>
+                        </ul>
+                    </div>
+                    <div class="scroll-animate" style="transition-delay: 200ms;">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center text-slate-900"><i class="fas fa-chalkboard-teacher mr-4 text-indigo-500 text-3xl"></i>Coaching</h3>
+                        <ul class="list-none space-y-4 text-slate-600">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i><span><strong>4+ years of experience</strong> coaching beginner and intermediate players.</span></li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i><span>Specializes in coaching US-based clients with structured lesson plans.</span></li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i><span>Personalized coaching in tactics, openings, and endgames.</span></li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i><span>Focuses on tournament preparation and mental fortitude.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Class Details Section -->
+        <section id="classes" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-16 section-title scroll-animate">Class Details</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <div class="glass-card p-8 rounded-lg shadow-lg scroll-animate" style="transition-delay: 100ms;">
+                        <i class="fas fa-users text-5xl text-indigo-600 mb-5"></i>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">Session Format</h3>
+                        <p class="text-slate-600">One-on-one and group sessions available via Zoom, Skype, or your preferred platform.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-lg shadow-lg scroll-animate" style="transition-delay: 200ms;">
+                        <i class="fas fa-dollar-sign text-5xl text-indigo-600 mb-5"></i>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">Fees</h3>
+                        <p class="text-slate-600">Competitive pricing with packages available for long-term coaching. Contact for a detailed quote.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-lg shadow-lg scroll-animate" style="transition-delay: 300ms;">
+                        <i class="fas fa-clock text-5xl text-indigo-600 mb-5"></i>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">Timings</h3>
+                        <p class="text-slate-600">Flexible scheduling to accommodate different time zones, including evenings and weekends.</p>
+                    </div>
+                     <div class="glass-card p-8 rounded-lg shadow-lg scroll-animate" style="transition-delay: 400ms;">
+                        <i class="fas fa-book-open text-5xl text-indigo-600 mb-5"></i>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">Resources</h3>
+                        <p class="text-slate-600">Includes digital analysis tools, curated problem sets, and annotated game databases.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Training Plan Generator Section -->
+        <section id="ai-coach" class="py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-4 section-title scroll-animate">✨ AI Training Plan Generator</h2>
+                <p class="text-center text-slate-600 max-w-2xl mx-auto mb-12 scroll-animate">Get a glimpse of personalized coaching. Tell my AI assistant about your goals to generate a sample one-week training plan.</p>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 items-start">
+                    <div class="glass-card p-8 rounded-lg shadow-xl scroll-animate" style="transition-delay: 100ms;">
+                        <h3 class="text-2xl font-bold mb-6 text-slate-900">Your Details</h3>
+                        <form id="ai-plan-form">
+                            <div class="mb-4">
+                                <label for="skill-level" class="block text-slate-700 font-medium mb-2">Skill Level</label>
+                                <select id="skill-level" class="w-full px-4 py-3 bg-white/50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                                    <option>Beginner (Under 1200 Elo)</option>
+                                    <option>Intermediate (1200-1800 Elo)</option>
+                                    <option>Advanced (1800+ Elo)</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="goal" class="block text-slate-700 font-medium mb-2">Primary Goal</label>
+                                <input type="text" id="goal" placeholder="e.g., 'Win my local club tournament'" class="w-full px-4 py-3 bg-white/50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" required>
+                            </div>
+                             <div class="mb-6">
+                                <label for="time-commitment" class="block text-slate-700 font-medium mb-2">Weekly Practice Time</label>
+                                <select id="time-commitment" class="w-full px-4 py-3 bg-white/50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                                    <option>1-3 hours</option>
+                                    <option>4-6 hours</option>
+                                    <option>7+ hours</option>
+                                </select>
+                            </div>
+                            <button type="submit" id="generate-plan-button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105 flex items-center justify-center">
+                                Generate Plan
+                            </button>
+                        </form>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-xl scroll-animate" style="transition-delay: 200ms;">
+                         <h3 class="text-2xl font-bold mb-6 text-slate-900">Your Sample Plan</h3>
+                         <div id="ai-plan-result" class="prose max-w-none text-slate-600">
+                            Your personalized plan will appear here...
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-16 section-title scroll-animate">Student Testimonials</h2>
+                
+                <div class="text-center mb-10 scroll-animate">
+                    <button id="summarize-testimonials-button" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-600 font-bold py-3 px-6 rounded-lg transition duration-300 shadow-md transform hover:scale-105">
+                        ✨ Get AI Summary of Feedback
+                    </button>
+                </div>
+                <div id="testimonial-summary-container" class="max-w-3xl mx-auto bg-indigo-50 p-6 rounded-lg mb-12 hidden">
+                    <!-- AI Summary will be injected here -->
+                </div>
+
+                <div id="testimonials-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                     <div class="text-center text-slate-500 col-span-full">Loading testimonials...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Feedback Section -->
+        <section id="contact" class="py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-16 section-title scroll-animate">Get In Touch</h2>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-10">
+                    <div class="glass-card p-8 rounded-lg shadow-xl scroll-animate" style="transition-delay: 100ms;">
+                        <h3 class="text-2xl font-bold mb-6 text-slate-900">Contact Information</h3>
+                        <div class="space-y-5">
+                            <p class="flex items-center text-slate-700"><i class="fas fa-envelope w-6 text-indigo-600 mr-4"></i> sharanarvind87@gmail.com</p>
+                            <p class="flex items-center text-slate-700"><i class="fas fa-phone w-6 text-indigo-600 mr-4"></i> +91 9994136361</p>
+                            <p class="flex items-center text-slate-700"><i class="fab fa-linkedin w-6 text-indigo-600 mr-4"></i> <a href="https://www.linkedin.com/in/sharanarvind/" target="_blank" class="hover:underline">linkedin.com/in/sharanarvind</a></p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-8 rounded-lg shadow-xl scroll-animate" style="transition-delay: 200ms;">
+                        <h3 class="text-2xl font-bold mb-6 text-slate-900">Leave Feedback</h3>
+                        <form id="feedback-form">
+                            <div class="mb-4">
+                                <label for="name" class="block text-slate-700 font-medium mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 bg-white/50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="feedback" class="block text-slate-700 font-medium mb-2">Feedback</label>
+                                <textarea id="feedback" name="feedback" rows="4" class="w-full px-4 py-3 bg-white/50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">Submit Feedback</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center text-slate-400">
+            <p>&copy; <span id="year"></span> Sharan Arvind. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal-backdrop hidden">
+        <div class="modal-content text-center">
+            <i class="fas fa-check-circle text-5xl text-green-500 mb-4"></i>
+            <h3 class="text-2xl font-bold mb-2">Thank You!</h3>
+            <p class="text-slate-600">Your feedback has been submitted successfully.</p>
+            <button id="close-modal-button" class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg">Close</button>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script type="module">
+        // --- Firebase Configuration ---
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // --- Firebase Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- App Initialization ---
+        let db, auth;
+        const testimonialsCollectionPath = `artifacts/${appId}/public/data/testimonials`;
+        let allTestimonials = []; // Store testimonials for summarizer
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+        } catch (e) {
+            console.error("Firebase initialization error:", e);
+            const testimonialsContainer = document.getElementById('testimonials-container');
+            if(testimonialsContainer) testimonialsContainer.innerHTML = `<div class="text-center text-red-500 col-span-full">Error: Firebase is not configured correctly. Please check the console.</div>`;
+        }
+        
+        // --- Authentication ---
+        async function setupAuth() {
+            if (!auth) return;
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("Authentication Error:", error);
+            }
+        }
+
+        // --- Gemini API Logic ---
+        const API_KEY = ""; // Leave blank, it will be handled by the environment
+
+        async function callGemini(prompt) {
+            const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`;
+            
+            const payload = {
+                contents: [{ role: "user", parts: [{ text: prompt }] }]
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API call failed with status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                if (result.candidates && result.candidates.length > 0) {
+                    return result.candidates[0].content.parts[0].text;
+                } else {
+                    throw new Error("No content generated from API.");
+                }
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                return "Sorry, an error occurred while contacting the AI assistant. Please try again later.";
+            }
+        }
+
+        async function generateTrainingPlan(event) {
+            event.preventDefault();
+            const resultContainer = document.getElementById('ai-plan-result');
+            const button = document.getElementById('generate-plan-button');
+            
+            const skillLevel = document.getElementById('skill-level').value;
+            const goal = document.getElementById('goal').value;
+            const timeCommitment = document.getElementById('time-commitment').value;
+
+            resultContainer.innerHTML = '<div class="loader"></div>';
+            button.disabled = true;
+            button.innerHTML = 'Generating...';
+
+            const prompt = `
+                You are an expert chess coach named Sharan. A potential student has provided the following information:
+                - Skill Level: ${skillLevel}
+                - Primary Goal: ${goal}
+                - Weekly Practice Time: ${timeCommitment}
+
+                Based on this, create a sample one-week personalized chess training plan. The plan should be structured, actionable, and encouraging.
+
+                Structure your response in Markdown format. Include the following sections:
+                - **Weekly Focus:** A brief overview of the main theme for the week.
+                - **Daily Breakdown:** A day-by-day schedule (e.g., Day 1, Day 2...). For each day, suggest specific activities like 'Tactics Puzzles (30 mins)', 'Opening Study (15 mins)', 'Play one 15+10 game and analyze it'.
+                - **Key Tip for the Week:** One piece of motivational or strategic advice.
+
+                Make the plan realistic for the time commitment provided. Start with a friendly and welcoming tone.
+            `;
+
+            const responseText = await callGemini(prompt);
+            resultContainer.innerHTML = marked.parse(responseText); // Using marked.js to parse markdown
+            button.disabled = false;
+            button.innerHTML = 'Generate Plan';
+        }
+
+        async function summarizeTestimonials() {
+            const summaryContainer = document.getElementById('testimonial-summary-container');
+            const button = document.getElementById('summarize-testimonials-button');
+
+            if (allTestimonials.length === 0) {
+                summaryContainer.innerHTML = '<p class="text-center text-slate-600">Not enough feedback to summarize yet.</p>';
+                summaryContainer.classList.remove('hidden');
+                return;
+            }
+
+            summaryContainer.innerHTML = '<div class="loader"></div>';
+            summaryContainer.classList.remove('hidden');
+            button.disabled = true;
+
+            const feedbackText = allTestimonials.map(t => `- "${t.feedback}" by ${t.name}`).join('\n');
+            const prompt = `
+                You are an assistant for a professional chess coach's website. Below is a list of testimonials from students. Please read through them and write a single, concise paragraph that summarizes the key strengths of the coach as highlighted by the students. Focus on common themes like communication style, improvement in specific areas (tactics, endgame), and overall experience.
+
+                Testimonials:
+                ${feedbackText}
+            `;
+
+            const summaryText = await callGemini(prompt);
+            summaryContainer.innerHTML = `<p class="italic text-slate-700">${summaryText}</p>`;
+            button.disabled = false;
+        }
+
+        // --- Firestore Logic ---
+        async function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            if (!db) {
+                console.error("Firestore is not initialized.");
+                return;
+            }
+            const form = event.target;
+            const name = form.name.value.trim();
+            const feedback = form.feedback.value.trim();
+            try {
+                await addDoc(collection(db, testimonialsCollectionPath), {
+                    name: name,
+                    feedback: feedback,
+                    createdAt: new Date()
+                });
+                form.reset();
+                showSuccessModal();
+            } catch (e) {
+                console.error("Error adding document: ", e);
+                alert("There was an error submitting your feedback. Please try again.");
+            }
+        }
+
+        function listenForTestimonials() {
+             if (!db) return;
+            const testimonialsContainer = document.getElementById('testimonials-container');
+            if (!testimonialsContainer) return;
+            const q = query(collection(db, testimonialsCollectionPath));
+            onSnapshot(q, (querySnapshot) => {
+                if (querySnapshot.empty) {
+                    testimonialsContainer.innerHTML = `<div class="text-center text-slate-500 col-span-full">Be the first to leave a testimonial!</div>`;
+                    return;
+                }
+                const testimonials = [];
+                querySnapshot.forEach((doc) => {
+                    testimonials.push({ id: doc.id, ...doc.data() });
+                });
+                testimonials.sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
+                
+                allTestimonials = testimonials; // Update global testimonials array
+                
+                testimonialsContainer.innerHTML = ''; // Clear before adding
+                testimonials.forEach((testimonial, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'testimonial-card p-6 rounded-lg shadow-lg scroll-animate';
+                    card.style.transitionDelay = `${index * 100}ms`;
+                    card.innerHTML = `
+                        <p class="text-slate-600 mb-4 italic">"${testimonial.feedback}"</p>
+                        <p class="font-bold text-right text-indigo-600">- ${testimonial.name}</p>
+                    `;
+                    testimonialsContainer.appendChild(card);
+                });
+                // Re-run animation observer after testimonials are loaded
+                setupAnimationObserver();
+            }, (error) => {
+                console.error("Error fetching testimonials: ", error);
+                testimonialsContainer.innerHTML = `<div class="text-center text-red-500 col-span-full">Could not load testimonials.</div>`;
+            });
+        }
+
+        // --- UI & Animation Logic ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const successModal = document.getElementById('success-modal');
+        const closeModalButton = document.getElementById('close-modal-button');
+        
+        function showSuccessModal() { successModal.classList.remove('hidden'); }
+        function hideSuccessModal() { successModal.classList.add('hidden'); }
+
+        closeModalButton.addEventListener('click', hideSuccessModal);
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) hideSuccessModal();
+        });
+
+        // Scroll Animation Observer
+        function setupAnimationObserver() {
+            const animatedElements = document.querySelectorAll('.scroll-animate');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animatedElements.forEach(el => observer.observe(el));
+        }
+
+        // --- Event Listeners & Initial Load ---
+        document.getElementById('feedback-form')?.addEventListener('submit', handleFeedbackSubmit);
+        document.getElementById('ai-plan-form')?.addEventListener('submit', generateTrainingPlan);
+        document.getElementById('summarize-testimonials-button')?.addEventListener('click', summarizeTestimonials);
+
+
+        document.addEventListener('DOMContentLoaded', async () => {
+             await setupAuth();
+             listenForTestimonials();
+             setupAnimationObserver();
+        });
+    </script>
+</body>
+</html>
